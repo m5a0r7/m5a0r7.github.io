@@ -409,6 +409,50 @@ body.offcanvas {
   margin-bottom: 4em;
   font-weight: 700;
   text-transform: uppercase;
+
+.skills-section h3 {
+  margin-bottom: 1em;
+  color: #2c98f0;
+  font-weight: 600;
+}
+
+.skills-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.skills-list li {
+  padding: 0.5em 0;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  color: #666;
+}
+
+.skills-list li:last-child {
+  border-bottom: none;
+}
+
+.publications-list, .awards-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.publications-list li, .awards-list li {
+  padding: 1em 0;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.publications-list li:last-child, .awards-list li:last-child {
+  border-bottom: none;
+}
+
+.publications-list li strong, .awards-list li strong {
+  color: #2c98f0;
+}
   letter-spacing: 5px;
   line-height: 1.8;
   position: relative; }
