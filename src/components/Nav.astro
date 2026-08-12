@@ -1,0 +1,171 @@
+---
+import { navItems, profile, socials } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<header
+  id="site-nav"
+  class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
+  data-scrolled="false"
+>
+  <div
+    class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:px-8"
+  >
+    <a
+      href="#top"
+      class="group flex items-center gap-3 text-sm font-semibold tracking-tight"
+    >
+      <span
+        class="flex h-9 w-9 items-center justify-center rounded-lg border border-accent-400/30 bg-accent-400/10 font-mono text-accent-300 transition group-hover:bg-accent-400/20"
+      >
+        AR
+      </span>
+      <span class="hidden text-mist-100 sm:inline">{profile.shortName}</span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden items-center gap-1 md:flex">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            class="nav-link rounded-full px-4 py-2 text-sm text-mist-300 transition hover:bg-white/5 hover:text-mist-100"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <div class="hidden items-center gap-1 sm:flex">
+        {
+          socials
+            .filter((s) => s.icon !== 'mail')
+            .map((social) => (
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                class="rounded-full p-2.5 text-mist-300 transition hover:bg-white/5 hover:text-accent-300"
+              >
+                <Icon name={social.icon} class="h-[18px] w-[18px]" />
+              </a>
+            ))
+        }
+      </div>
+
+      <a
+        href={profile.cv}
+        class="hidden rounded-full border border-accent-400/30 bg-accent-400/10 px-4 py-2 text-sm font-medium text-accent-300 transition hover:bg-accent-400/20 sm:inline-flex"
+      >
+        Résumé
+      </a>
+
+      <button
+        id="menu-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="rounded-lg p-2.5 text-mist-100 transition hover:bg-white/5 md:hidden"
+      >
+        <Icon name="menu" class="h-5 w-5" />
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-menu"
+    hidden
+    class="border-t border-white/8 bg-ink-950/95 backdrop-blur-xl md:hidden"
+  >
+    <nav aria-label="Mobile" class="flex flex-col px-6 py-4">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            class="mobile-link rounded-lg px-3 py-3 text-sm text-mist-300 transition hover:bg-white/5 hover:text-mist-100"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href={profile.cv}
+        class="mt-2 rounded-lg bg-accent-400/10 px-3 py-3 text-sm font-medium text-accent-300"
+      >
+        Download résumé
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const nav = document.getElementById('site-nav');
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+
+  // Frosted background once the hero scrolls away.
+  const applyScrollState = () => {
+    const scrolled = window.scrollY > 24;
+    nav?.setAttribute('data-scrolled', String(scrolled));
+    nav?.classList.toggle('border-b', scrolled);
+    nav?.classList.toggle('border-white/8', scrolled);
+    nav?.classList.toggle('bg-ink-950/80', scrolled);
+    nav?.classList.toggle('backdrop-blur-xl', scrolled);
+  };
+
+  applyScrollState();
+  window.addEventListener('scroll', applyScrollState, { passive: true });
+
+  const closeMenu = () => {
+    menu?.setAttribute('hidden', '');
+    toggle?.setAttribute('aria-expanded', 'false');
+  };
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = !menu?.hasAttribute('hidden');
+    if (isOpen) {
+      closeMenu();
+    } else {
+      menu?.removeAttribute('hidden');
+      toggle.setAttribute('aria-expanded', 'true');
+    }
+  });
+
+  document.querySelectorAll('.mobile-link').forEach((link) => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  // Highlight the section currently in view.
+  const links = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>('.nav-link')
+  );
+  const sections = links
+    .map((link) => document.querySelector(link.hash))
+    .filter((el): el is Element => Boolean(el));
+
+  if (sections.length && 'IntersectionObserver' in window) {
+    const setActive = (id: string) => {
+      links.forEach((link) => {
+        const active = link.hash === `#${id}`;
+        link.classList.toggle('bg-white/6', active);
+        link.classList.toggle('text-mist-100', active);
+        link.classList.toggle('text-mist-300', !active);
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible?.target.id) setActive(visible.target.id);
+      },
+      { rootMargin: '-20% 0px -60% 0px', threshold: [0.1, 0.5] }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  }
+</script>

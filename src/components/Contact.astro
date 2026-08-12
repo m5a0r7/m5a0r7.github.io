@@ -1,0 +1,238 @@
+---
+import { contactFormAction, profile, socials } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section id="contact" class="section">
+  <div class="reveal">
+    <p class="eyebrow">Contact</p>
+    <h2 class="section-title">Let's build something</h2>
+    <p class="lede mt-4 max-w-xl">
+      I'm open to senior backend and machine learning roles, plus consulting on AI agent and LLM
+      infrastructure. Drop me a line and I'll get back to you.
+    </p>
+  </div>
+
+  <div class="mt-12 grid gap-10 lg:grid-cols-[1fr_1.3fr]">
+    <div class="reveal space-y-3">
+      <a
+        href={`mailto:${profile.email}`}
+        class="card flex items-center gap-4 !p-5 no-underline"
+      >
+        <span
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-accent-400/25 bg-accent-400/10 text-accent-300"
+        >
+          <Icon name="mail" class="h-[18px] w-[18px]" />
+        </span>
+        <span class="min-w-0">
+          <span class="block font-mono text-[10px] tracking-[0.18em] text-mist-500 uppercase">
+            Email
+          </span>
+          <span class="block truncate text-sm text-mist-100">{profile.email}</span>
+        </span>
+      </a>
+
+      <a
+        href={`tel:${profile.phoneHref}`}
+        class="card flex items-center gap-4 !p-5 no-underline"
+      >
+        <span
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-accent-400/25 bg-accent-400/10 text-accent-300"
+        >
+          <Icon name="phone" class="h-[18px] w-[18px]" />
+        </span>
+        <span>
+          <span class="block font-mono text-[10px] tracking-[0.18em] text-mist-500 uppercase">
+            Phone
+          </span>
+          <span class="block text-sm text-mist-100">{profile.phone}</span>
+        </span>
+      </a>
+
+      <div class="card flex items-center gap-4 !p-5">
+        <span
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-accent-400/25 bg-accent-400/10 text-accent-300"
+        >
+          <Icon name="mapPin" class="h-[18px] w-[18px]" />
+        </span>
+        <span>
+          <span class="block font-mono text-[10px] tracking-[0.18em] text-mist-500 uppercase">
+            Location
+          </span>
+          <span class="block text-sm text-mist-100">{profile.location}</span>
+        </span>
+      </div>
+
+      <div class="flex gap-2 pt-2">
+        {
+          socials
+            .filter((s) => s.icon !== 'mail')
+            .map((social) => (
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost flex-1 !px-4 !py-2.5 !text-xs"
+              >
+                <Icon name={social.icon} class="h-4 w-4" />
+                {social.label}
+              </a>
+            ))
+        }
+      </div>
+    </div>
+
+    <div class="reveal" style="--reveal-delay: 120ms">
+      <form
+        id="contact-form"
+        method="post"
+        action={contactFormAction}
+        data-email={profile.email}
+        class="card sm:p-8"
+      >
+        <div class="form-fields grid gap-4 sm:grid-cols-2">
+          <label class="block sm:col-span-1">
+            <span class="mb-2 block font-mono text-[10px] tracking-[0.18em] text-mist-500 uppercase">
+              Name
+            </span>
+            <input
+              type="text"
+              name="name"
+              required
+              autocomplete="name"
+              placeholder="Jane Doe"
+              class="w-full rounded-lg border border-white/10 bg-ink-950/60 px-4 py-3 text-sm text-mist-100 transition outline-none placeholder:text-mist-500/60 focus:border-accent-400/50 focus:bg-ink-950"
+            />
+          </label>
+
+          <label class="block sm:col-span-1">
+            <span class="mb-2 block font-mono text-[10px] tracking-[0.18em] text-mist-500 uppercase">
+              Email
+            </span>
+            <input
+              type="email"
+              name="email"
+              required
+              autocomplete="email"
+              placeholder="jane@company.com"
+              class="w-full rounded-lg border border-white/10 bg-ink-950/60 px-4 py-3 text-sm text-mist-100 transition outline-none placeholder:text-mist-500/60 focus:border-accent-400/50 focus:bg-ink-950"
+            />
+          </label>
+
+          <label class="block sm:col-span-2">
+            <span class="mb-2 block font-mono text-[10px] tracking-[0.18em] text-mist-500 uppercase">
+              Subject
+            </span>
+            <input
+              type="text"
+              name="subject"
+              placeholder="Senior backend role at ..."
+              class="w-full rounded-lg border border-white/10 bg-ink-950/60 px-4 py-3 text-sm text-mist-100 transition outline-none placeholder:text-mist-500/60 focus:border-accent-400/50 focus:bg-ink-950"
+            />
+          </label>
+
+          <label class="block sm:col-span-2">
+            <span class="mb-2 block font-mono text-[10px] tracking-[0.18em] text-mist-500 uppercase">
+              Message
+            </span>
+            <textarea
+              name="message"
+              rows="6"
+              required
+              placeholder="Tell me a bit about what you're working on."
+              class="w-full resize-y rounded-lg border border-white/10 bg-ink-950/60 px-4 py-3 text-sm text-mist-100 transition outline-none placeholder:text-mist-500/60 focus:border-accent-400/50 focus:bg-ink-950"
+            ></textarea>
+          </label>
+
+          <!-- Spam trap: real people never see or fill this. -->
+          <input
+            type="text"
+            name="honeypot"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+            class="hidden"
+          />
+
+          <div class="sm:col-span-2">
+            <button type="submit" class="btn btn-primary w-full sm:w-auto">
+              Send message
+              <Icon name="arrowRight" class="h-4 w-4" />
+            </button>
+            <p
+              class="form-error mt-3 hidden text-sm text-red-400"
+              role="alert"
+              aria-live="polite"
+            >
+              Something went wrong. Please email me directly at {profile.email}.
+            </p>
+          </div>
+        </div>
+
+        <div class="form-success hidden py-6 text-center" aria-live="polite">
+          <span
+            class="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-accent-400/30 bg-accent-400/10 text-accent-300"
+          >
+            <Icon name="check" class="h-6 w-6" />
+          </span>
+          <h3 class="mt-4 text-lg font-medium text-mist-100">Message sent</h3>
+          <p class="mt-1.5 text-sm text-mist-500">
+            Thanks for reaching out — I'll get back to you shortly.
+          </p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+
+  if (form) {
+    const fields = form.querySelector<HTMLElement>('.form-fields');
+    const success = form.querySelector<HTMLElement>('.form-success');
+    const error = form.querySelector<HTMLElement>('.form-error');
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      error?.classList.add('hidden');
+
+      const data = new FormData(form);
+
+      // The Apps Script backend ignores submissions where the trap is filled.
+      if (data.get('honeypot')) return;
+      data.delete('honeypot');
+
+      const order = Array.from(data.keys());
+      data.append('formDataNameOrder', JSON.stringify(order));
+      data.append('formGoogleSheetName', 'responses');
+      data.append('formGoogleSendEmail', form.dataset.email ?? '');
+
+      if (submit) {
+        submit.disabled = true;
+        submit.textContent = 'Sending…';
+      }
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new URLSearchParams(data as unknown as Record<string, string>),
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        });
+
+        if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+
+        form.reset();
+        fields?.classList.add('hidden');
+        success?.classList.remove('hidden');
+      } catch {
+        error?.classList.remove('hidden');
+        if (submit) {
+          submit.disabled = false;
+          submit.textContent = 'Send message';
+        }
+      }
+    });
+  }
+</script>

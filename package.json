@@ -1,0 +1,30 @@
+{
+  "name": "m5a0r7.github.io",
+  "version": "2.0.0",
+  "description": "Personal portfolio of Mohammad Amin Roohi, Software and Machine Learning Engineer",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/m5a0r7/m5a0r7.github.io.git"
+  },
+  "author": "Mohammad Amin Roohi",
+  "license": "MIT",
+  "homepage": "https://m5a0r7.github.io",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.3",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.1.6",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "typescript": "^6.0.3"
+  }
+}

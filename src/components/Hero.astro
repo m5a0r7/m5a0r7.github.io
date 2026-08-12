@@ -1,0 +1,80 @@
+---
+import { profile, socials } from '../data/site';
+import Icon from './Icon.astro';
+import RubikCube from './RubikCube.astro';
+---
+
+<section
+  id="top"
+  class="relative flex min-h-screen items-center overflow-hidden pt-24 pb-16"
+>
+  <div class="grid-backdrop absolute inset-0" aria-hidden="true"></div>
+  <div
+    class="glow absolute -top-40 left-1/2 h-[36rem] w-[36rem] -translate-x-1/2"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="relative mx-auto w-full max-w-6xl px-6 sm:px-8">
+    <div class="grid items-center gap-14 lg:grid-cols-[1.4fr_1fr]">
+      <div>
+        <h1
+          class="reveal text-4xl leading-[1.08] font-semibold sm:text-5xl lg:text-6xl"
+        >
+          <span class="text-gradient">{profile.headline}</span>
+        </h1>
+
+        <p
+          class="reveal mt-6 max-w-xl text-lg leading-relaxed text-mist-300"
+          style="--reveal-delay: 160ms"
+        >
+          {profile.tagline}
+        </p>
+
+        <div
+          class="reveal mt-8 flex flex-wrap items-center gap-3"
+          style="--reveal-delay: 240ms"
+        >
+          <a href="#contact" class="btn btn-primary">
+            Get in touch
+            <Icon name="arrowRight" class="h-4 w-4" />
+          </a>
+          <a href={profile.cv} class="btn btn-ghost" download>
+            Download résumé
+            <Icon name="download" class="h-4 w-4" />
+          </a>
+        </div>
+
+        <div
+          class="reveal mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-mist-500"
+          style="--reveal-delay: 320ms"
+        >
+          <span class="inline-flex items-center gap-2">
+            <Icon name="mapPin" class="h-4 w-4 text-accent-400/70" />
+            {profile.location}
+          </span>
+          <span class="hidden h-4 w-px bg-white/10 sm:block"></span>
+          <div class="flex items-center gap-1">
+            {
+              socials.map((social) => (
+                <a
+                  href={social.href}
+                  target={social.icon === 'mail' ? undefined : '_blank'}
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  class="rounded-full p-2 text-mist-500 transition hover:bg-white/5 hover:text-accent-300"
+                >
+                  <Icon name={social.icon} class="h-[18px] w-[18px]" />
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal" style="--reveal-delay: 200ms">
+        <RubikCube />
+      </div>
+    </div>
+  </div>
+</section>

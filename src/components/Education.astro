@@ -1,0 +1,66 @@
+---
+import { awards, education, languages } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section id="education" class="section">
+  <div class="reveal">
+    <p class="eyebrow">Background</p>
+    <h2 class="section-title">Education &amp; recognition</h2>
+  </div>
+
+  <div class="mt-12 grid gap-4 lg:grid-cols-2">
+    <div class="reveal card">
+      <h3 class="flex items-center gap-2.5 font-mono text-xs tracking-[0.18em] text-mist-500 uppercase">
+        <Icon name="cap" class="h-4 w-4 text-accent-400/70" />
+        Education
+      </h3>
+      <ul class="mt-5 space-y-5">
+        {
+          education.map((entry) => (
+            <li class="border-l border-white/10 pl-4">
+              <p class="text-sm font-medium text-mist-100">{entry.degree}</p>
+              <p class="mt-1 text-sm text-accent-300">{entry.school}</p>
+              <p class="mt-0.5 font-mono text-xs text-mist-500">
+                {entry.location} · {entry.period}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="space-y-4">
+      <div class="reveal card" style="--reveal-delay: 90ms">
+        <h3
+          class="flex items-center gap-2.5 font-mono text-xs tracking-[0.18em] text-mist-500 uppercase"
+        >
+          <Icon name="trophy" class="h-4 w-4 text-accent-400/70" />
+          Awards
+        </h3>
+        <ul class="mt-5 space-y-4">
+          {
+            awards.map((award) => (
+              <li class="border-l border-white/10 pl-4">
+                <p class="text-sm font-medium text-mist-100">{award.title}</p>
+                <p class="mt-0.5 font-mono text-xs text-mist-500">{award.detail}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="reveal card" style="--reveal-delay: 160ms">
+        <h3
+          class="flex items-center gap-2.5 font-mono text-xs tracking-[0.18em] text-mist-500 uppercase"
+        >
+          <Icon name="globe" class="h-4 w-4 text-accent-400/70" />
+          Languages
+        </h3>
+        <ul class="mt-5 flex flex-wrap gap-2">
+          {languages.map((language) => <li class="tag">{language}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
