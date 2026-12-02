@@ -1,12 +1,13 @@
 ---
 import { navItems, profile } from '../data/site';
 import Icon from './Icon.astro';
+import Mark from './Mark.astro';
 ---
 
 <header class="site-header" data-site-header>
   <nav class="page flex h-16 items-center gap-2" aria-label="Main">
     <a href="/#top" class="mr-auto inline-flex items-center gap-2.5 rounded-full pr-2 font-semibold tracking-tight">
-      <img src={profile.photo} alt="" width="28" height="28" class="size-7 rounded-full object-cover" />
+      <Mark class="size-7" />
       <span>{profile.shortName}</span>
     </a>
     <ul class="hidden items-center md:flex">

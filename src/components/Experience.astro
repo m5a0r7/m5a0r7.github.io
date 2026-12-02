@@ -1,0 +1,79 @@
+---
+// Experience as a timeline, most recent first. Featured roles (Relai, Contacti) get a full
+// entry; older roles get one line, and the spine fades as it goes back in time.
+import { experience } from '../data/site';
+import { formatRange } from '../lib/time';
+import Icon from './Icon.astro';
+---
+
+<section id="experience" class="section page pt-4 sm:pt-6" aria-labelledby="experience-title">
+  <div class="section-head">
+    <h2 id="experience-title" class="h2">Experience</h2>
+    <p class="lede">Most recently copilot agents at Relai AI, and voice and chat agents at Contacti AI.</p>
+  </div>
+
+  <ol class="timeline">
+    {
+      experience.map((e) => (
+        <li id={e.id} class={`timeline__item ${e.featured ? 'is-featured' : 'is-compact'}`}>
+          <span class="timeline__dot" aria-hidden="true" />
+
+          <div class="timeline__meta">
+            {e.featured ? (
+              <div class="flex items-center gap-3">
+                <span class="monogram" aria-hidden="true">
+                  {e.monogram}
+                </span>
+                <div class="min-w-0">
+                  <h3 class="text-xl leading-tight font-semibold tracking-tight">{e.company}</h3>
+                  <p class="text-[0.9375rem] text-muted">{e.role}</p>
+                </div>
+              </div>
+            ) : (
+              <div>
+                <h3 class="leading-tight font-semibold">{e.company}</h3>
+                <p class="text-[0.9375rem] text-muted">{e.role}</p>
+              </div>
+            )}
+            <p class={`text-sm text-muted tabular-nums ${e.featured ? 'mt-4' : 'mt-1'}`}>
+              {formatRange(e.start, e.end)}
+            </p>
+            {e.featured && <p class="text-sm text-muted">{e.location}</p>}
+          </div>
+
+          {e.featured ? (
+            <div class="card card--default timeline__card">
+              <div>
+                <p class="text-xl leading-snug font-semibold tracking-[-0.02em] sm:text-2xl">{e.title}</p>
+                <p class="mt-2 max-w-[40rem] text-muted">{e.summary}</p>
+              </div>
+              <ul class="checks rich">
+                {e.highlights?.map((point) => (
+                  <li>
+                    <Icon name="check" />
+                    <span set:html={point} />
+                  </li>
+                ))}
+              </ul>
+              <ul class="flex flex-wrap gap-2" aria-label={`Stack at ${e.company}`}>
+                {e.stack?.map((item) => (
+                  <li class="chip chip--default chip--sm">{item}</li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <div class="max-w-[40rem] text-[0.9375rem] lg:pt-0.5">
+              <p class="text-muted">{e.text}</p>
+              {e.link && (
+                <a href={e.link.href} class="link mt-1.5" target="_blank" rel="noopener noreferrer">
+                  {e.link.label}
+                  <Icon name="arrowUpRight" class="ml-1 size-3.5" />
+                </a>
+              )}
+            </div>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</section>

@@ -23,10 +23,10 @@ currently runs `npm install` because `package-lock.json` predates `@heroui/style
 Everything you would want to change is in `src/data/site.ts`:
 
 - `profile`: name, headline, intro, availability line, email.
-- `featured`: the two roles the page leads with (Relai AI, Contacti AI): summary, highlights,
-  impact numbers, stack and the nodes of the simplified architecture diagram. Dates are
+- `experience`: roles, most recent first. `featured: true` roles (Relai AI, Contacti AI) get a
+  full entry with a summary, highlights and stack; the others get one line. Dates are
   `'YYYY-MM'`; leave `end` out for a current role.
-- `earlier`, `education`, `awards`: the compact "Earlier" section.
+- `education`, `awards`: the compact "Education and awards" section.
 - `toolkit`: skill groups.
 - `projects`: add 2–3 projects with a link and a measured result. The Projects section only
   appears once this list has entries.
@@ -35,8 +35,9 @@ Replace `public/CV.pdf` when the CV changes. The LaTeX source for the CV lives o
 
 ## How the design is put together
 
-- **Focus**: the page leads with the two most recent roles as case studies, each with a
-  simplified architecture diagram; everything older sits in a short "Earlier" section.
+- **Focus**: the page leads with an Experience timeline. Relai AI and Contacti AI get full
+  entries; older roles get one line, and the timeline's spine fades from turquoise to grey as it
+  goes back in time. The photo sits in the contact section at the end.
 - **Colour**: tokens are in `src/styles/global.css`. Neutral light theme by default for every
   visitor; a charcoal dark theme is available from the header toggle. Primary buttons are ink,
   and turquoise is the single highlight colour.

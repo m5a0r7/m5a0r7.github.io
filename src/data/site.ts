@@ -23,19 +23,12 @@ export const socials = [
 ] as const;
 
 export const navItems = [
-  { label: 'Work', href: '#work' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Toolkit', href: '#toolkit' },
   { label: 'Contact', href: '#contact' },
 ] as const;
 
-export type SystemNode = {
-  name: string;
-  detail: string;
-  /** Label for the connection into this node from the one above, e.g. 'gRPC'. */
-  via?: string;
-};
-
-export type Featured = {
+export type Experience = {
   id: string;
   company: string;
   monogram: string;
@@ -43,18 +36,21 @@ export type Featured = {
   location: string;
   start: string;
   end?: string;
-  /** What was built, in a few words. */
-  title: string;
-  summary: string;
+  /** Featured roles get a full entry; the rest get one line. */
+  featured: boolean;
+  /** What was built, in a few words (featured roles). */
+  title?: string;
+  summary?: string;
   /** HTML is allowed for emphasis (<strong>). */
-  highlights: string[];
-  impact?: { value: string; label: string }[];
-  stack: string[];
-  system: { nodes: SystemNode[]; footer: string };
+  highlights?: string[];
+  stack?: string[];
+  /** One-line description (compact roles). */
+  text?: string;
+  link?: { label: string; href: string };
 };
 
-/** The two roles the page leads with. */
-export const featured: Featured[] = [
+/** Most recent first. */
+export const experience: Experience[] = [
   {
     id: 'relai',
     company: 'Relai AI',
@@ -62,6 +58,7 @@ export const featured: Featured[] = [
     role: 'Software Engineer',
     location: 'Maryland, US (Remote)',
     start: '2025-05',
+    featured: true,
     title: 'Copilot agents for developer workflows',
     summary:
       'I designed the AI agent pipelines behind a developer copilot, and the backend that serves them in real time.',
@@ -70,22 +67,10 @@ export const featured: Featured[] = [
       '<strong>Fine-tuned open-source LLMs</strong> with Unsloth for domain-specific tasks.',
       'Streamed results to the frontend with Server-Sent Events and kept agent memory in shared Redis pools, so sessions stay lean under heavy load.',
       'Added a Strawberry GraphQL API next to the Django REST endpoints, secured with OAuth2.',
+      'Cut API response latency by 90% by fixing N+1 query bottlenecks, and brought deployments down from 20 minutes to 5 with parallel, cached builds.',
       'Owned the Kubernetes deployments on GKE, from ConfigMaps and Secrets to health probes and monitoring.',
     ],
-    impact: [
-      { value: '90%', label: 'lower API response latency after fixing N+1 query bottlenecks' },
-      { value: '4×', label: 'faster deployments, from 20 minutes to 5, with parallel cached builds' },
-    ],
     stack: ['Python', 'Django', 'GraphQL', 'gRPC', 'SSE', 'Redis', 'Unsloth', 'Kubernetes', 'GCP'],
-    system: {
-      nodes: [
-        { name: 'Web app', detail: 'Live agent output in the browser' },
-        { name: 'API', detail: 'Django with GraphQL, REST and OAuth2', via: 'SSE' },
-        { name: 'Copilot service', detail: 'Agent pipelines with shared Redis memory', via: 'gRPC' },
-        { name: 'Models', detail: 'Open-source LLMs fine-tuned with Unsloth' },
-      ],
-      footer: 'Deployed on Kubernetes (GKE)',
-    },
   },
   {
     id: 'contacti',
@@ -95,6 +80,7 @@ export const featured: Featured[] = [
     location: 'Vancouver, BC',
     start: '2023-01',
     end: '2025-05',
+    featured: true,
     title: 'Voice and chat AI agents',
     summary:
       'As co-founder I led the technical side of our conversational AI products: voice and chat agents built on LLMs, speech and retrieval.',
@@ -105,30 +91,27 @@ export const featured: Featured[] = [
       'Architected the scheduling platform on Django, FastAPI and Next.js.',
     ],
     stack: ['Python', 'FastAPI', 'Django', 'Next.js', 'LangChain', 'RAG', 'Twilio', 'PostgreSQL'],
-    system: {
-      nodes: [
-        { name: 'Phone and chat', detail: 'Twilio real-time voice and messaging' },
-        { name: 'Speech', detail: 'Speech-to-text in, text-to-speech out' },
-        { name: 'Agents', detail: 'Multi-agent orchestration with Mixture of Experts' },
-        { name: 'Knowledge', detail: 'Enterprise RAG pipelines' },
-      ],
-      footer: 'Connected to CRMs, Zapier and Make.com',
-    },
   },
-];
-
-/** Older experience, shown compactly. */
-export const earlier = [
   {
-    title: 'Software & ML Engineer',
-    org: 'Visionish AI',
-    years: '2022 – 2023',
+    id: 'visionish',
+    company: 'Visionish AI',
+    monogram: 'V',
+    role: 'Software & ML Engineer',
+    location: 'Vancouver, BC',
+    start: '2022-08',
+    end: '2023-01',
+    featured: false,
     text: 'Deployed wildlife-detection computer vision models with over 90% F1-score for real-time inference on edge devices.',
   },
   {
-    title: 'AI Research Assistant',
-    org: 'University of British Columbia',
-    years: '2021 – 2022',
+    id: 'ubc',
+    company: 'University of British Columbia',
+    monogram: 'U',
+    role: 'AI Research Assistant',
+    location: 'Vancouver, BC',
+    start: '2021-01',
+    end: '2022-10',
+    featured: false,
     text: 'Built and open-sourced a safe-optimization library whose algorithm converges linearly instead of sub-linearly.',
     link: { label: 'Read the thesis', href: 'https://open.library.ubc.ca/cIRcle/collections/24/items/1.0421375' },
   },

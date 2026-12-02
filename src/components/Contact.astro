@@ -6,6 +6,15 @@ import Icon from './Icon.astro';
 <section id="contact" class="section page" aria-labelledby="contact-title">
   <div class="card card--default contact-panel">
     <div>
+      <img
+        src={profile.photo}
+        alt={`Portrait of ${profile.shortName}`}
+        width="640"
+        height="640"
+        loading="lazy"
+        decoding="async"
+        class="contact-photo mb-6"
+      />
       <h2 id="contact-title" class="h2">Get in touch</h2>
       <p class="lede">
         I'm looking for AI engineering roles in Vancouver or remote, and I'm open to consulting on agents and LLM
