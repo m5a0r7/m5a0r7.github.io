@@ -11,10 +11,10 @@ export const profile = {
   url: 'https://m5a0r7.github.io',
   headline: 'I build AI agents that hold up in production.',
   intro:
-    "I'm Amin Roohi, an AI engineer in Vancouver. At Relai AI I built copilot agents and fine-tuned open-source LLMs. Before that I co‑founded Contacti AI and shipped its voice and chat agents.",
+    "I'm Amin Roohi, an AI engineer. At Relai AI I built copilot agents and fine-tuned open-source LLMs. Before that I co‑founded Contacti AI and shipped its voice and chat agents.",
   availability: 'Open to AI engineering roles',
   description:
-    'Mohammad Amin Roohi is an AI engineer in Vancouver who builds production AI agents: copilot agents and fine-tuned LLMs at Relai AI, voice and chat agents at Contacti AI.',
+    'Mohammad Amin Roohi is an AI engineer who builds production AI agents: copilot agents and fine-tuned LLMs at Relai AI, voice and chat agents at Contacti AI.',
 } as const;
 
 export const socials = [
