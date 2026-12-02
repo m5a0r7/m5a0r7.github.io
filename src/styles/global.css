@@ -239,7 +239,7 @@
 
   /* Experience timeline ----------------------------------------------------
      A spine runs down the left. It is turquoise at the top (most recent) and
-     fades to grey for older roles, so attention lands on Relai and Contacti. */
+     fades to grey for older roles, so attention lands on RELAI and Contacti. */
   .timeline {
     --spine-x: 0.375rem;
     --indent: 2.5rem;
