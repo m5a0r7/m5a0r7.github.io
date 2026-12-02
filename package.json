@@ -1,7 +1,7 @@
 {
   "name": "m5a0r7.github.io",
-  "version": "2.0.0",
-  "description": "Personal portfolio of Mohammad Amin Roohi, Software and Machine Learning Engineer",
+  "version": "3.0.0",
+  "description": "Personal site of Mohammad Amin Roohi, AI Engineer",
   "type": "module",
   "scripts": {
     "dev": "astro dev",
@@ -19,6 +19,7 @@
   "homepage": "https://m5a0r7.github.io",
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
+    "@heroui/styles": "^3.2.8",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.1.6",
     "tailwindcss": "^4.3.3"

@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main, master]
+  # Rebuild monthly so durations and the "now" edge of the career trace stay current.
+  schedule:
+    - cron: '17 9 1 * *'
   workflow_dispatch:
 
 permissions:
@@ -28,8 +31,10 @@ jobs:
           node-version: 22
           cache: npm
 
+      # `npm install` (not `npm ci`) because package-lock.json doesn't list @heroui/styles yet.
+      # After running `npm install` locally and committing the updated lockfile, switch back to `npm ci`.
       - name: Install dependencies
-        run: npm ci
+        run: npm install --no-audit --no-fund
 
       - name: Build site
         run: npm run build

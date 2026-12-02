@@ -1,0 +1,13 @@
+---
+// A three-span waterfall: the site's mark, drawn in the education, research and industry colours.
+interface Props {
+  class?: string;
+}
+const { class: className = 'size-6' } = Astro.props;
+---
+
+<svg class={className} viewBox="0 0 24 24" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <rect x="2" y="4.5" width="10" height="3.5" rx="1" style="fill: var(--span-study)" />
+  <rect x="7.5" y="10.25" width="8.5" height="3.5" rx="1" style="fill: var(--span-research)" />
+  <rect x="12" y="16" width="10" height="3.5" rx="1" style="fill: var(--span-industry)" />
+</svg>

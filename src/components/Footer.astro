@@ -1,34 +1,13 @@
 ---
-import { profile, socials } from '../data/site';
-import Icon from './Icon.astro';
+import { profile } from '../data/site';
+import { currentMonth, formatMonth } from '../lib/time';
 
-const year = new Date().getFullYear();
+const now = currentMonth();
 ---
 
-<footer class="border-t border-white/8">
-  <div
-    class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-6 px-6 py-10 sm:flex-row sm:px-8"
-  >
-    <p class="text-sm text-mist-500">
-      © {year} {profile.name}
-      <span class="mx-2 text-white/15">·</span>
-      <span class="font-mono text-xs">Built with Astro &amp; Tailwind</span>
-    </p>
-
-    <div class="flex items-center gap-1">
-      {
-        socials.map((social) => (
-          <a
-            href={social.href}
-            target={social.icon === 'mail' ? undefined : '_blank'}
-            rel="noopener noreferrer"
-            aria-label={social.label}
-            class="rounded-full p-2.5 text-mist-500 transition hover:bg-white/5 hover:text-accent-300"
-          >
-            <Icon name={social.icon} class="h-[18px] w-[18px]" />
-          </a>
-        ))
-      }
-    </div>
+<footer class="border-t border-separator">
+  <div class="page flex flex-col gap-2 py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+    <p>© {now.slice(0, 4)} {profile.name}. Built with Astro, Tailwind CSS and HeroUI.</p>
+    <p>Updated {formatMonth(now)}</p>
   </div>
 </footer>

@@ -1,13 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AR monogram">
-  <rect width="64" height="64" rx="14" fill="#070b14" />
-  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.5" />
-  <text
-    x="32"
-    y="43"
-    text-anchor="middle"
-    font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
-    font-size="28"
-    font-weight="600"
-    fill="#38bdf8"
-  >AR</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Amin Roohi</title>
+  <rect width="64" height="64" rx="14" fill="#121a33"/>
+  <rect x="9" y="15" width="26" height="9" rx="2.5" fill="#f0b341"/>
+  <rect x="22" y="28" width="22" height="9" rx="2.5" fill="#3fc9bb"/>
+  <rect x="31" y="41" width="24" height="9" rx="2.5" fill="#8ca3ff"/>
 </svg>

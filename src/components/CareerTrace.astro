@@ -1,0 +1,94 @@
+---
+// The hero visual: the career rendered as a tracing waterfall (one span per role or degree),
+// using real dates from src/data/site.ts. Each row links to its entry further down the page.
+import { spans } from '../data/site';
+import {
+  currentMonth,
+  formatLength,
+  formatMonth,
+  formatRange,
+  lengthInMonths,
+  monthIndex,
+  spellLength,
+} from '../lib/time';
+
+const now = currentMonth();
+const first = spans.reduce((min, s) => (s.start < min ? s.start : min), spans[0].start);
+const domainStart = monthIndex(first);
+const domainEnd = monthIndex(now) + 1;
+const total = domainEnd - domainStart;
+const pct = (index: number) => ((index - domainStart) / total) * 100;
+
+const ticks: { year: number; x: number; label: boolean; mobile: boolean }[] = [];
+for (let year = Number(first.slice(0, 4)) + 1; year <= Number(now.slice(0, 4)); year++) {
+  const x = pct(year * 12);
+  ticks.push({ year, x, label: year % 2 === 0 && x < 88, mobile: year % 4 === 0 && x < 86 });
+}
+
+const rows = spans.map((s, i) => {
+  const left = pct(monthIndex(s.start));
+  const right = s.end ? pct(monthIndex(s.end) + 1) : 100;
+  const months = lengthInMonths(s.start, s.end);
+  const geometry = `--left:${left.toFixed(3)}%;--width:${(right - left).toFixed(3)}%`;
+  return { ...s, i, geometry, months, side: right > 82 ? 'before' : 'after' };
+});
+---
+
+<figure class="trace" aria-labelledby="trace-title">
+  <figcaption class="trace__head">
+    <span id="trace-title" class="trace__title">Career trace</span>
+    <ul class="trace__legend" aria-label="Legend">
+      <li data-kind="industry"><span class="swatch" aria-hidden="true"></span>Industry</li>
+      <li data-kind="research"><span class="swatch" aria-hidden="true"></span>Research</li>
+      <li data-kind="study"><span class="swatch" aria-hidden="true"></span>Education</li>
+    </ul>
+    <span class="trace__range">{formatMonth(first)} to now</span>
+  </figcaption>
+
+  <div class="trace__body">
+    <div class="trace__axis" aria-hidden="true">
+      <span></span>
+      <div class="trace__ticks">
+        {
+          ticks
+            .filter((t) => t.label || t.mobile)
+            .map((t) => (
+              <span class="trace__tick" data-mobile={t.mobile ? '' : undefined} style={`--x:${t.x.toFixed(3)}%`}>
+                {t.year}
+              </span>
+            ))
+        }
+        <span class="trace__tick" data-now data-mobile style="--x:100%">now</span>
+      </div>
+    </div>
+
+    <div class="trace__gridlines" aria-hidden="true">
+      {ticks.map((t) => <span class="trace__gridline" style={`--x:${t.x.toFixed(3)}%`} />)}
+      <span class="trace__gridline" data-now style="--x:calc(100% - 1px)"></span>
+    </div>
+
+    <ol class="relative">
+      {
+        rows.map((r) => (
+          <li data-kind={r.kind} style={`--i:${r.i}`}>
+            <a class="trace__link" href={`#${r.id}`}>
+              <span class="trace__label">
+                <span class="trace__name">{r.label}</span>
+                <span class="trace__detail">{r.detail}</span>
+              </span>
+              <span class="trace__track" aria-hidden="true">
+                <span class="trace__bar" data-ongoing={r.end ? undefined : ''} style={r.geometry} />
+                <span class="trace__dur" data-side={r.side} style={r.geometry}>
+                  {r.end ? formatLength(r.months) : 'ongoing'}
+                </span>
+              </span>
+              <span class="sr-only">
+                {`, ${formatRange(r.start, r.end)}, ${spellLength(r.months)}`}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</figure>
