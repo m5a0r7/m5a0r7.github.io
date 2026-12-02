@@ -1,0 +1,25 @@
+---
+import { toolkit } from '../data/site';
+---
+
+<section id="toolkit" class="section page" aria-labelledby="toolkit-title">
+  <div class="section-head">
+    <h2 id="toolkit-title" class="h2">Toolkit</h2>
+    <p class="lede">What I use to build, ship and run AI systems.</p>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    {
+      toolkit.map((group) => (
+        <div class="card card--default tool-card">
+          <h3 class="font-semibold">{group.group}</h3>
+          <ul class="flex flex-wrap gap-2">
+            {group.items.map((item) => (
+              <li class="chip chip--default">{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>

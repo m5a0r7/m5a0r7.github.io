@@ -1,46 +1,59 @@
 ---
 import { profile, socials } from '../data/site';
-import CareerTrace from './CareerTrace.astro';
 import Icon from './Icon.astro';
 ---
 
-<section id="top" class="page pt-14 pb-6 sm:pt-24 sm:pb-8" aria-labelledby="hero-title">
-  <h1 id="hero-title" class="display max-w-[16ch]">{profile.headline}</h1>
-  <p class="mt-7 max-w-[42rem] text-lg leading-relaxed text-muted sm:text-xl sm:leading-relaxed">
-    {profile.intro}
-  </p>
+<section id="top" class="page pt-12 pb-14 sm:pt-20 sm:pb-20" aria-labelledby="hero-title">
+  <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_23rem]">
+    <div>
+      <h1 id="hero-title" class="display rise max-w-[14ch]" style="--d:0">{profile.headline}</h1>
+      <p class="rise mt-6 max-w-[38rem] text-lg leading-relaxed text-muted sm:text-xl sm:leading-relaxed" style="--d:1">
+        {profile.intro}
+      </p>
 
-  <div class="mt-9 flex flex-wrap items-center gap-3">
-    <a href={profile.cv} class="button button--primary button--lg" download="Mohammad-Amin-Roohi-CV.pdf">
-      <Icon name="download" />
-      Download CV
-    </a>
-    <a href={`mailto:${profile.email}`} class="button button--outline button--lg">
-      <Icon name="mail" />
-      Email me
-    </a>
-    <div class="flex items-center">
-      {
-        socials.map((social) => (
-          <a
-            href={social.href}
-            class="button button--ghost button--icon-only button--lg"
-            aria-label={social.label}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Icon name={social.icon} />
-          </a>
-        ))
-      }
+      <div class="rise mt-9 flex flex-wrap items-center gap-3" style="--d:2">
+        <a href={profile.cv} class="button button--primary button--lg" download="Mohammad-Amin-Roohi-CV.pdf">
+          <Icon name="download" />
+          Download CV
+        </a>
+        <a href={`mailto:${profile.email}`} class="button button--outline button--lg">
+          <Icon name="mail" />
+          Email me
+        </a>
+        <div class="flex items-center">
+          {
+            socials.map((social) => (
+              <a
+                href={social.href}
+                class="button button--ghost button--icon-only button--lg"
+                aria-label={social.label}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon name={social.icon} />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <p class="rise mt-7 flex items-center gap-2.5 text-[0.9375rem] text-muted" style="--d:3">
+        <span class="status-dot" aria-hidden="true"></span>
+        {profile.availability}
+      </p>
     </div>
-    <p class="flex basis-full items-center gap-2.5 pt-2 text-[0.9375rem] text-muted sm:basis-auto sm:pt-0 sm:pl-2">
-      <span class="status-dot" aria-hidden="true"></span>
-      {profile.availability}
-    </p>
-  </div>
 
-  <div class="mt-14 sm:mt-20">
-    <CareerTrace />
+    <div class="rise mx-auto w-full max-w-[17rem] sm:max-w-[22rem] lg:mx-0 lg:max-w-none" style="--d:2">
+      <div class="portrait">
+        <img
+          src={profile.photo}
+          alt={`Portrait of ${profile.shortName}`}
+          width="640"
+          height="640"
+          fetchpriority="high"
+          class="size-full object-cover"
+        />
+      </div>
+    </div>
   </div>
 </section>

@@ -1,13 +1,12 @@
 ---
 import { navItems, profile } from '../data/site';
 import Icon from './Icon.astro';
-import Logo from './Logo.astro';
 ---
 
 <header class="site-header" data-site-header>
-  <nav class="page flex h-16 items-center gap-4" aria-label="Main">
-    <a href="/#top" class="mr-auto inline-flex items-center gap-2.5 text-[1.0625rem] font-semibold tracking-tight">
-      <Logo class="size-6" />
+  <nav class="page flex h-16 items-center gap-2" aria-label="Main">
+    <a href="/#top" class="mr-auto inline-flex items-center gap-2.5 rounded-full pr-2 font-semibold tracking-tight">
+      <img src={profile.photo} alt="" width="28" height="28" class="size-7 rounded-full object-cover" />
       <span>{profile.shortName}</span>
     </a>
     <ul class="hidden items-center md:flex">
@@ -16,7 +15,7 @@ import Logo from './Logo.astro';
           <li>
             <a
               href={`/${item.href}`}
-              class="rounded-md px-3 py-2 text-[0.9375rem] text-muted transition-colors duration-150 hover:text-foreground"
+              class="rounded-full px-3.5 py-2 text-[0.9375rem] text-muted transition-colors duration-150 hover:text-foreground"
             >
               {item.label}
             </a>
@@ -24,19 +23,15 @@ import Logo from './Logo.astro';
         ))
       }
     </ul>
-    <div class="flex items-center gap-1.5">
-      <button
-        type="button"
-        class="button button--ghost button--icon-only button--sm"
-        data-theme-toggle
-        aria-label="Switch to dark theme"
-      >
-        <Icon name="moon" class="theme-icon-moon size-4" />
-        <Icon name="sun" class="theme-icon-sun size-4" />
-      </button>
-      <a href={profile.cv} class="button button--primary button--sm" target="_blank" rel="noopener">
-        CV
-      </a>
-    </div>
+    <button
+      type="button"
+      class="button button--ghost button--icon-only button--sm md:ml-2"
+      data-theme-toggle
+      aria-label="Switch to dark theme"
+    >
+      <Icon name="moon" class="theme-icon-moon size-4" />
+      <Icon name="sun" class="theme-icon-sun size-4" />
+    </button>
+    <a href={profile.cv} class="button button--primary button--sm" target="_blank" rel="noopener">CV</a>
   </nav>
 </header>

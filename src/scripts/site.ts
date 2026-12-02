@@ -26,15 +26,6 @@ themeButtons.forEach((button) =>
   button.addEventListener('click', () => setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true)),
 );
 
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
-  let saved: string | null = null;
-  try {
-    saved = localStorage.getItem('theme');
-  } catch {
-    /* ignore */
-  }
-  if (!saved) setTheme(event.matches ? 'dark' : 'light', false);
-});
 
 /* Header hairline once the page scrolls ---------------------------------- */
 const header = document.querySelector<HTMLElement>('[data-site-header]');

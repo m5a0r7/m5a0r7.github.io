@@ -3,9 +3,6 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main, master]
-  # Rebuild monthly so durations and the "now" edge of the career trace stay current.
-  schedule:
-    - cron: '17 9 1 * *'
   workflow_dispatch:
 
 permissions:

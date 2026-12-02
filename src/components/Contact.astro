@@ -4,48 +4,18 @@ import Icon from './Icon.astro';
 ---
 
 <section id="contact" class="section page" aria-labelledby="contact-title">
-  <div class="ledger-head">
-    <h2 id="contact-title" class="h2">Contact</h2>
-    <p class="lede">
-      I'm looking for AI engineering roles in Vancouver or remote, and I'm open to consulting on agent and LLM
-      infrastructure. Email is the fastest way to reach me.
-    </p>
-  </div>
+  <div class="card card--default contact-panel">
+    <div>
+      <h2 id="contact-title" class="h2">Get in touch</h2>
+      <p class="lede">
+        I'm looking for AI engineering roles in Vancouver or remote, and I'm open to consulting on agents and LLM
+        infrastructure. Email is the fastest way to reach me.
+      </p>
 
-  <div class="grid gap-x-10 gap-y-10 border-t border-separator pt-10 lg:grid-cols-[var(--meta-w)_minmax(0,1fr)]">
-    <div class="flex items-center gap-4 lg:flex-col lg:items-start">
-      <img
-        src={profile.photo}
-        alt={`Portrait of ${profile.shortName}`}
-        width="320"
-        height="320"
-        loading="lazy"
-        decoding="async"
-        class="size-20 rounded-2xl object-cover lg:size-28"
-      />
-      <div>
-        <p class="font-semibold">{profile.name}</p>
-        <p class="text-muted">Vancouver, BC</p>
-        <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1 lg:flex-col">
-          {
-            socials.map((social) => (
-              <li>
-                <a href={social.href} class="link" target="_blank" rel="noopener noreferrer">
-                  {social.label}
-                </a>
-              </li>
-            ))
-          }
-          <li><a href={profile.cv} class="link" target="_blank" rel="noopener">CV (PDF)</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="grid min-w-0 gap-8">
-      <div class="flex flex-wrap items-center gap-3">
+      <div class="mt-8 flex flex-wrap items-center gap-3">
         <a
           href={`mailto:${profile.email}`}
-          class="text-2xl font-semibold tracking-tight break-all text-accent underline decoration-accent/30 decoration-2 underline-offset-[6px] transition-colors hover:decoration-accent sm:text-3xl"
+          class="text-xl font-semibold tracking-tight break-all text-link underline decoration-current/30 decoration-2 underline-offset-[6px] transition-colors hover:decoration-current sm:text-2xl"
         >
           {profile.email}
         </a>
@@ -56,55 +26,68 @@ import Icon from './Icon.astro';
         <span class="sr-only" aria-live="polite" data-copy-status></span>
       </div>
 
-      <form
-        id="contact-form"
-        action={contactFormAction}
-        method="POST"
-        novalidate
-        class="surface surface--default grid gap-5 rounded-2xl border border-border p-5 sm:grid-cols-2 sm:p-7"
-        data-email={profile.email}
-      >
-        <p class="font-semibold sm:col-span-2">Or send a message</p>
-
-        <div class="textfield textfield--full-width" data-field>
-          <label class="label" for="cf-name">Name</label>
-          <input class="input" id="cf-name" name="name" type="text" autocomplete="name" required aria-describedby="cf-name-error" />
-          <p class="field-error" id="cf-name-error" data-error>Enter your name.</p>
-        </div>
-
-        <div class="textfield textfield--full-width" data-field>
-          <label class="label" for="cf-email">Email</label>
-          <input
-            class="input"
-            id="cf-email"
-            name="email"
-            type="email"
-            autocomplete="email"
-            required
-            aria-describedby="cf-email-error"
-          />
-          <p class="field-error" id="cf-email-error" data-error>Enter an email address like name@example.com.</p>
-        </div>
-
-        <div class="textfield textfield--full-width sm:col-span-2" data-field>
-          <label class="label" for="cf-message">Message</label>
-          <textarea
-            class="textarea"
-            id="cf-message"
-            name="message"
-            rows="5"
-            required
-            aria-describedby="cf-message-error"></textarea>
-          <p class="field-error" id="cf-message-error" data-error>Write a short message.</p>
-        </div>
-
-        <input type="text" name="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
-
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 sm:col-span-2">
-          <button type="submit" class="button button--primary" data-submit>Send message</button>
-          <p class="text-sm text-muted" role="status" aria-live="polite" data-form-status></p>
-        </div>
-      </form>
+      <div class="mt-8 flex flex-wrap gap-2">
+        {
+          socials.map((social) => (
+            <a href={social.href} class="button button--outline" target="_blank" rel="noopener noreferrer">
+              <Icon name={social.icon} />
+              {social.label}
+            </a>
+          ))
+        }
+        <a href={profile.cv} class="button button--outline" target="_blank" rel="noopener">
+          <Icon name="download" />
+          CV
+        </a>
+      </div>
     </div>
+
+    <form
+      id="contact-form"
+      action={contactFormAction}
+      method="POST"
+      novalidate
+      class="grid content-start gap-5 sm:grid-cols-2"
+      data-email={profile.email}
+    >
+      <div class="textfield textfield--full-width" data-field>
+        <label class="label" for="cf-name">Name</label>
+        <input class="input" id="cf-name" name="name" type="text" autocomplete="name" required aria-describedby="cf-name-error" />
+        <p class="field-error" id="cf-name-error" data-error>Enter your name.</p>
+      </div>
+
+      <div class="textfield textfield--full-width" data-field>
+        <label class="label" for="cf-email">Email</label>
+        <input
+          class="input"
+          id="cf-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+          aria-describedby="cf-email-error"
+        />
+        <p class="field-error" id="cf-email-error" data-error>Enter an email address like name@example.com.</p>
+      </div>
+
+      <div class="textfield textfield--full-width sm:col-span-2" data-field>
+        <label class="label" for="cf-message">Message</label>
+        <textarea
+          class="textarea"
+          id="cf-message"
+          name="message"
+          rows="5"
+          required
+          aria-describedby="cf-message-error"></textarea>
+        <p class="field-error" id="cf-message-error" data-error>Write a short message.</p>
+      </div>
+
+      <input type="text" name="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 sm:col-span-2">
+        <button type="submit" class="button button--primary" data-submit>Send message</button>
+        <p class="text-sm text-muted" role="status" aria-live="polite" data-form-status></p>
+      </div>
+    </form>
   </div>
 </section>

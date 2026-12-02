@@ -9,110 +9,103 @@
 @import '@heroui/styles/base' layer(base);
 @import '@heroui/styles/themes/default' layer(theme);
 @import '@heroui/styles/components/button.css' layer(components);
+@import '@heroui/styles/components/card.css' layer(components);
 @import '@heroui/styles/components/chip.css' layer(components);
 @import '@heroui/styles/components/link.css' layer(components);
-@import '@heroui/styles/components/avatar.css' layer(components);
-@import '@heroui/styles/components/surface.css' layer(components);
-@import '@heroui/styles/components/separator.css' layer(components);
 @import '@heroui/styles/components/textfield.css' layer(components);
 @import '@heroui/styles/components/label.css' layer(components);
 @import '@heroui/styles/components/input.css' layer(components);
 @import '@heroui/styles/components/textarea.css' layer(components);
-@import '@heroui/styles/components/description.css' layer(components);
 @import '@heroui/styles/components/field-error.css' layer(components);
 
 @theme {
-  --font-sans: 'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 @theme inline {
-  --color-span-industry: var(--span-industry);
-  --color-span-research: var(--span-research);
-  --color-span-study: var(--span-study);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
 }
 
 /*
- * Theme tokens. These override HeroUI's defaults: a cool paper background, lapis ink,
- * and three span colours borrowed from Persian tilework (lapis, turquoise, saffron)
- * that mark industry, research and education wherever they appear.
+ * Theme tokens, overriding HeroUI's defaults. Light is the default for every visitor;
+ * dark is opt-in from the header toggle. Ink is a neutral near-black (primary buttons
+ * are ink, not a colour) and turquoise is the single highlight colour.
  */
 :root,
 [data-theme='light'] {
   color-scheme: light;
-  --background: #f5f7fa;
-  --foreground: #121a33;
+  --background: #f6f6f7;
+  --foreground: #111114;
   --surface: #ffffff;
   --surface-foreground: var(--foreground);
-  --surface-secondary: #eef1f6;
-  --surface-tertiary: #e6eaf1;
+  --surface-secondary: #f4f4f6;
+  --surface-tertiary: #ededf0;
   --overlay: #ffffff;
   --overlay-foreground: var(--foreground);
-  --muted: #576182;
-  --default: #e8ecf3;
-  --default-foreground: #121a33;
-  --accent: #2742b8;
+  --muted: #5c5e6a;
+  --default: #f0f0f3;
+  --default-foreground: #26272d;
+  --accent: #111114;
   --accent-foreground: #ffffff;
-  --border: #dbe0ea;
-  --separator: #e2e6ee;
-  --focus: #2742b8;
-  --link: #2742b8;
+  --border: #e4e4e8;
+  --separator: #e9e9ed;
+  --focus: #0b8f89;
+  --link: #0b7a75;
   --field-background: #ffffff;
-  --field-foreground: #121a33;
-  --field-placeholder: #7a83a0;
-  --field-border: #d3d9e5;
-  --surface-shadow: 0 1px 2px rgb(18 26 51 / 0.04), 0 8px 24px -12px rgb(18 26 51 / 0.12);
+  --field-foreground: #111114;
+  --field-placeholder: #8a8c97;
+  --field-border: #dcdce2;
+  --surface-shadow: 0 1px 2px rgb(17 17 20 / 0.04), 0 12px 32px -18px rgb(17 17 20 / 0.18);
   /* Must stay a real shadow value (not 'none') so HeroUI's focus rings can compose with it. */
   --field-shadow: 0 0 0 0 transparent inset;
-
-  --span-industry: #2742b8;
-  --span-research: #0e8a80;
-  --span-study: #b47b08;
-  --gridline: #edf0f5;
-  --status: #13a35c;
   --danger: #c8283a;
+
+  --brand: #12a39c;
+  --brand-strong: #0b7a75;
+  --brand-soft: #e2f5f3;
+  --status: #16a34a;
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
-  --background: #0a0f1f;
-  --foreground: #e7ebf5;
-  --surface: #10172f;
+  --background: #0f1012;
+  --foreground: #ededf0;
+  --surface: #17181b;
   --surface-foreground: var(--foreground);
-  --surface-secondary: #151d39;
-  --surface-tertiary: #1b2444;
-  --overlay: #151d39;
+  --surface-secondary: #1b1c20;
+  --surface-tertiary: #222328;
+  --overlay: #1b1c20;
   --overlay-foreground: var(--foreground);
-  --muted: #9aa4c2;
-  --default: #1a2344;
-  --default-foreground: #e7ebf5;
-  --accent: #8ca3ff;
-  --accent-foreground: #0a0f1f;
-  --border: #252f52;
-  --separator: #1d2647;
-  --focus: #8ca3ff;
-  --link: #8ca3ff;
-  --field-background: #0d1329;
-  --field-foreground: #e7ebf5;
-  --field-placeholder: #7882a3;
-  --field-border: #2a355b;
+  --muted: #a1a2ab;
+  --default: #24252a;
+  --default-foreground: #e3e3e8;
+  --accent: #f4f4f5;
+  --accent-foreground: #0f1012;
+  --border: #2a2b30;
+  --separator: #232428;
+  --focus: #3dd6cb;
+  --link: #5fdfd4;
+  --field-background: #131417;
+  --field-foreground: #ededf0;
+  --field-placeholder: #7b7d88;
+  --field-border: #303137;
   --surface-shadow: 0 0 0 0 transparent inset;
   --field-shadow: 0 0 0 0 transparent inset;
-
-  --span-industry: #8ca3ff;
-  --span-research: #3fc9bb;
-  --span-study: #f0b341;
-  --gridline: #151d39;
-  --status: #3ddc84;
   --danger: #ff7a85;
+
+  --brand: #3dd6cb;
+  --brand-strong: #5fdfd4;
+  --brand-soft: rgb(61 214 203 / 0.12);
+  --status: #3ddc84;
 }
 
 :root {
   --radius: 0.5rem;
-  --field-radius: 0.625rem;
+  --field-radius: 0.75rem;
   --field-border-width: 1px;
-  --meta-w: 13.5rem;
-  --ease-trace: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -128,7 +121,6 @@
     font-family: var(--font-sans);
     font-size: 1.0625rem;
     line-height: 1.6;
-    font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -145,13 +137,13 @@
   }
 
   ::selection {
-    background-color: color-mix(in oklab, var(--accent) 24%, transparent);
+    background-color: color-mix(in oklab, var(--brand) 26%, transparent);
   }
 
   :where(a, summary):focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 6px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -164,111 +156,60 @@
 @layer components {
   /* Layout ---------------------------------------------------------------- */
   .page {
-    @apply mx-auto w-full max-w-[72rem] px-5 sm:px-8;
+    @apply mx-auto w-full max-w-[70rem] px-5 sm:px-8;
   }
 
   .section {
-    @apply py-14 sm:py-20;
+    @apply py-12 sm:py-16;
   }
 
-  /* Two-column ledger: a narrow meta column and the content column. The career
-     trace uses the same label column, so the whole page shares one left edge. */
-  .ledger-head {
-    @apply mb-8 grid gap-3 sm:mb-12 lg:grid-cols-[var(--meta-w)_minmax(0,1fr)] lg:items-baseline lg:gap-10;
-  }
-
-  .ledger {
-    @apply border-t border-separator;
-  }
-
-  .ledger-row {
-    @apply grid gap-x-10 gap-y-3 border-b border-separator py-8 lg:grid-cols-[var(--meta-w)_minmax(0,1fr)];
-  }
-
-  .meta {
-    @apply self-start text-[0.9375rem] leading-snug text-muted tabular-nums;
+  .section-head {
+    @apply mb-8 max-w-[44rem] sm:mb-12;
   }
 
   /* Type ------------------------------------------------------------------ */
   .display {
-    font-size: clamp(2.6rem, 1.25rem + 5.6vw, 5.75rem);
-    line-height: 0.98;
-    letter-spacing: -0.035em;
+    font-size: clamp(2.6rem, 1.35rem + 4.6vw, 4.9rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
     font-weight: 700;
   }
 
   .h2 {
-    font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem);
+    font-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.6rem);
     line-height: 1.1;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
     font-weight: 650;
   }
 
   .lede {
-    @apply max-w-[38rem] text-lg leading-relaxed text-muted;
+    @apply mt-3 text-lg leading-relaxed text-muted;
   }
 
-  .prose-list {
-    @apply grid gap-2.5;
-  }
-
-  .prose-list > li {
-    @apply relative pl-5;
-  }
-
-  .prose-list > li::before {
-    content: '';
-    @apply absolute top-[0.72em] left-0 h-px w-2.5 bg-muted;
-  }
-
-  .prose-list strong {
+  .rich strong {
     @apply font-semibold text-foreground;
   }
 
   /* Small pieces ---------------------------------------------------------- */
-  .swatch {
-    @apply inline-block size-2.5 shrink-0 rounded-[3px];
-    background-color: var(--kind-color, var(--muted));
-  }
-
-  [data-kind='industry'] {
-    --kind-color: var(--span-industry);
-  }
-  [data-kind='research'] {
-    --kind-color: var(--span-research);
-  }
-  [data-kind='study'] {
-    --kind-color: var(--span-study);
-  }
-
   .status-dot {
-    @apply relative inline-block size-2 rounded-full;
+    @apply relative inline-block size-2 shrink-0 rounded-full;
     background-color: var(--status);
     box-shadow: 0 0 0 3px color-mix(in oklab, var(--status) 22%, transparent);
   }
 
   .skip-link {
-    @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-accent-foreground;
-  }
-
-  /* HeroUI tweaks: a calmer radius than the default pills, to match the trace. */
-  .button {
-    border-radius: calc(var(--radius) * 1.25);
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-accent-foreground;
   }
 
   .chip {
-    @apply rounded-md;
-  }
-
-  .chip--sm {
-    @apply px-1.5 py-0.5;
+    @apply font-medium;
   }
 
   /* Header ---------------------------------------------------------------- */
   .site-header {
     @apply sticky top-0 z-40 border-b border-transparent transition-colors duration-200;
-    background-color: color-mix(in oklab, var(--background) 86%, transparent);
-    backdrop-filter: saturate(1.4) blur(10px);
+    background-color: color-mix(in oklab, var(--background) 84%, transparent);
+    backdrop-filter: saturate(1.5) blur(12px);
   }
 
   .site-header[data-scrolled] {
@@ -281,217 +222,118 @@
     display: none;
   }
 
-  /* Career trace ---------------------------------------------------------- */
-  .trace {
-    --label-w: var(--meta-w);
-    --gap: 2.5rem;
-    --pad: 1.5rem;
-    @apply overflow-hidden rounded-2xl border border-border bg-surface;
-    box-shadow: var(--surface-shadow);
-  }
-
-  .trace__head {
-    @apply flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-separator py-3.5;
-    padding-inline: var(--pad);
-  }
-
-  .trace__title {
-    @apply font-semibold;
-  }
-
-  .trace__legend {
-    @apply flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted;
-  }
-
-  .trace__legend li {
-    @apply inline-flex items-center gap-2;
-  }
-
-  .trace__range {
-    @apply font-mono text-[0.8125rem] text-muted sm:ml-auto;
-  }
-
-  .trace__body {
-    @apply relative pt-2 pb-4;
-    padding-inline: var(--pad);
-  }
-
-  .trace__axis {
-    @apply grid h-8 items-end;
-    grid-template-columns: var(--label-w) minmax(0, 1fr);
-    column-gap: var(--gap);
-  }
-
-  .trace__ticks {
-    @apply relative h-full;
-  }
-
-  .trace__tick {
-    @apply absolute bottom-2 -translate-x-1/2 font-mono text-xs leading-none text-muted;
-    left: var(--x);
-  }
-
-  .trace__tick[data-now] {
-    @apply translate-x-[-100%] text-foreground;
-  }
-
-  .trace__gridlines {
-    @apply pointer-events-none absolute top-10 bottom-4;
-    left: calc(var(--pad) + var(--label-w) + var(--gap));
-    right: var(--pad);
-  }
-
-  .trace__gridline {
-    @apply absolute inset-y-0 w-px;
-    left: var(--x);
-    background-color: var(--gridline);
-  }
-
-  .trace__gridline[data-now] {
-    background-image: linear-gradient(to bottom, var(--muted) 50%, transparent 50%);
-    background-size: 1px 6px;
-    background-color: transparent;
-    opacity: 0.6;
-  }
-
-  .trace__link {
-    @apply relative grid min-h-11 items-center rounded-lg outline-offset-2 transition-colors duration-150;
-    grid-template-columns: var(--label-w) minmax(0, 1fr);
-    column-gap: var(--gap);
-    margin-inline: -0.5rem;
-    padding-inline: 0.5rem;
-  }
-
-  @media (hover: hover) {
-    .trace__link:hover {
-      background-color: color-mix(in oklab, var(--kind-color) 7%, transparent);
-    }
-  }
-
-  .trace__label {
-    @apply flex min-w-0 items-baseline gap-2 whitespace-nowrap;
-  }
-
-  .trace__name {
-    @apply shrink-0 font-semibold;
-  }
-
-  .trace__detail {
-    @apply min-w-0 truncate text-sm text-muted;
-  }
-
-  .trace__track {
-    @apply relative h-11;
-  }
-
-  .trace__bar {
-    @apply absolute top-1/2 h-3 -translate-y-1/2 rounded-[3px];
-    left: var(--left);
-    width: var(--width);
-    min-width: 4px;
-    background-color: var(--kind-color);
-    transform-origin: left center;
-  }
-
-  .trace__bar[data-ongoing]::after {
-    content: '';
-    @apply absolute top-1/2 -right-1.5 size-3 -translate-y-1/2 rounded-full border-2;
-    border-color: var(--surface);
-    background-color: var(--kind-color);
-  }
-
-  .trace__dur {
-    @apply absolute top-1/2 -translate-y-1/2 font-mono text-xs whitespace-nowrap text-muted;
-    left: calc(var(--left) + var(--width) + 0.6rem);
-  }
-
-  .trace__dur[data-side='before'] {
-    left: auto;
-    right: calc(100% - var(--left) + 0.6rem);
-  }
-
-  @media (max-width: 639px) {
-    .trace {
-      --label-w: 0px;
-      --gap: 0px;
-      --pad: 1rem;
-    }
-
-    .trace__axis,
-    .trace__link {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .trace__link {
-      @apply py-1.5;
-    }
-
-    .trace__label {
-      @apply whitespace-normal;
-    }
-
-    .trace__track {
-      @apply h-5;
-    }
-
-    .trace__gridlines {
-      @apply hidden;
-    }
-
-    .trace__tick:not([data-mobile]) {
-      @apply hidden;
-    }
+  /* Hero ------------------------------------------------------------------ */
+  .portrait {
+    @apply relative aspect-square w-full overflow-hidden rounded-[2rem] bg-surface-tertiary;
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--foreground) 6%, transparent),
+      0 30px 60px -30px rgb(17 17 20 / 0.35);
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .trace__bar {
-      animation: trace-grow 900ms var(--ease-trace) both;
-      animation-delay: calc(120ms + var(--i) * 110ms);
-    }
-
-    .trace__dur {
-      animation: trace-fade 420ms ease-out both;
-      animation-delay: calc(650ms + var(--i) * 110ms);
-    }
-
-    .trace__bar[data-ongoing]::after {
-      animation: trace-pulse 2.6s ease-out 1.8s infinite;
+    .rise {
+      animation: rise 700ms var(--ease-out-soft) both;
+      animation-delay: calc(var(--d, 0) * 70ms);
     }
   }
 
-  /* Vertical centring uses the `translate` property, so the animation only scales. */
-  @keyframes trace-grow {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
-
-  @keyframes trace-fade {
+  @keyframes rise {
     from {
       opacity: 0;
+      transform: translateY(12px);
     }
   }
 
-  @keyframes trace-pulse {
-    0% {
-      box-shadow: 0 0 0 0 color-mix(in oklab, var(--kind-color) 55%, transparent);
-    }
-    70%,
-    100% {
-      box-shadow: 0 0 0 9px transparent;
-    }
+  /* Featured work --------------------------------------------------------- */
+  .feature {
+    @apply grid gap-0 overflow-hidden border border-border p-0 lg:grid-cols-[minmax(0,1fr)_21rem];
+    border-radius: 1.75rem;
   }
 
-  /* Stack ----------------------------------------------------------------- */
-  .stack-row {
-    @apply grid gap-x-10 gap-y-3 border-b border-separator py-5 lg:grid-cols-[var(--meta-w)_minmax(0,1fr)] lg:items-baseline;
+  .feature__main {
+    @apply p-6 sm:p-9;
   }
 
-  /* Contact form ---------------------------------------------------------- */
-  .field-hint {
-    @apply text-sm text-muted;
+  .feature__aside {
+    @apply border-t border-separator bg-surface-secondary p-6 sm:p-8 lg:border-t-0 lg:border-l;
+  }
+
+  .monogram {
+    @apply grid size-11 shrink-0 place-items-center rounded-xl bg-brand-soft text-lg font-semibold text-brand-strong;
+  }
+
+  .checks {
+    @apply grid gap-3;
+  }
+
+  .checks > li {
+    @apply relative pl-7;
+  }
+
+  .checks > li > svg {
+    @apply absolute top-[0.3em] left-0 size-[1.05rem] text-brand;
+  }
+
+  .impact {
+    @apply grid gap-3 sm:grid-cols-2;
+  }
+
+  .impact__item {
+    @apply rounded-2xl border border-border bg-background p-4;
+  }
+
+  .impact__value {
+    @apply text-[2rem] leading-none font-semibold tracking-[-0.03em];
+  }
+
+  /* Simplified architecture diagram: nodes joined by a turquoise connector. */
+  .system__nodes {
+    @apply grid gap-8;
+  }
+
+  .system__node {
+    @apply relative rounded-xl border border-border bg-surface px-4 py-3;
+    box-shadow: 0 1px 2px rgb(17 17 20 / 0.04);
+  }
+
+  .system__node + .system__node::before {
+    content: '';
+    @apply absolute -top-8 left-6 h-8 w-0.5 rounded-full;
+    background-color: color-mix(in oklab, var(--brand) 55%, transparent);
+  }
+
+  .system__node + .system__node::after {
+    content: '';
+    @apply absolute -top-[0.3125rem] left-[1.3125rem] size-2.5 rounded-full border-2 bg-surface;
+    border-color: var(--brand);
+  }
+
+  .system__via {
+    @apply absolute -top-[1.45rem] left-9 rounded-full px-2 py-px text-xs font-medium;
+    background-color: var(--brand-soft);
+    color: var(--brand-strong);
+  }
+
+  /* Lists in the Earlier section ------------------------------------------ */
+  .list-row {
+    @apply border-t border-separator py-5;
+  }
+
+  /* Title on the left, years pinned to the right even when the title wraps. */
+  .list-row__head {
+    @apply grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6;
+  }
+
+  /* Toolkit --------------------------------------------------------------- */
+  .tool-card {
+    @apply gap-4 border border-border p-6;
+    border-radius: 1.25rem;
+    box-shadow: none;
+  }
+
+  /* Contact --------------------------------------------------------------- */
+  .contact-panel {
+    @apply grid gap-10 border border-border p-6 sm:p-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] lg:gap-14;
+    border-radius: 1.75rem;
   }
 }

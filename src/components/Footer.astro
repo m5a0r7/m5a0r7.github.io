@@ -1,13 +1,10 @@
 ---
 import { profile } from '../data/site';
-import { currentMonth, formatMonth } from '../lib/time';
 
-const now = currentMonth();
+const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-separator">
-  <div class="page flex flex-col gap-2 py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-    <p>© {now.slice(0, 4)} {profile.name}. Built with Astro, Tailwind CSS and HeroUI.</p>
-    <p>Updated {formatMonth(now)}</p>
-  </div>
+<footer class="page flex flex-col gap-2 pt-4 pb-12 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+  <p>© {year} {profile.name}</p>
+  <p>Built with Astro, Tailwind CSS and HeroUI</p>
 </footer>
